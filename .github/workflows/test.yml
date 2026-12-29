@@ -21,18 +21,18 @@ concurrency:
 
 jobs:
   tests:
-    name: ${{ matrix.name }}
+    name: ${{ matrix.check.name }} (Node ${{ matrix.node-version }})
     timeout-minutes: 15
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
+        node-version: [22.24.0, 24.21.0]
+        check:
           - name: eslint-config
             script: test:eslint-config
           - name: renovate-config
             script: test:renovate
-        node-version: [24.21.0]
     steps:
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,4 +44,4 @@ jobs:
           cache: true
 
       - name: Run tests
-        run: pnpm run ${{ matrix.script }}
+        run: pnpm run ${{ matrix.check.script }}
