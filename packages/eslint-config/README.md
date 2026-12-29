@@ -5,7 +5,7 @@ My shareable ESLint configuration.
 ## Install
 
 ```sh
-npm install --save-dev @arphi/eslint-config
+npm install --save-dev @arphi/eslint-config eslint typescript
 ```
 
 ## Usage
@@ -65,7 +65,7 @@ export default arphi({ react: true });
 The React preset uses the following plugins, you might need to install them:
 
 ```sh
-npm i -D @eslint-react/eslint-plugin eslint-plugin-react-hooks eslint-plugin-jsx-a11y
+npm i -D @eslint-react/eslint-plugin eslint-plugin-jsx-a11y
 ```
 
 When you write TypeScript with React, you want to also enable the [Typescript](#typescript) preset.
@@ -169,13 +169,14 @@ export default arphi(
 
 This is a harmless, non-blocking warning. If you want to silence it, tell your package manager to trust the mismatch.
 
-The following example shows how to suppress the warning for `pnpm` in your `pnpm-workspace.yaml`:
+The following example shows how to override the declared peer range for `pnpm` in your `pnpm-workspace.yaml`:
 
 ```yaml
-peerDependencyRules:
-  allowedVersions:
-    "eslint-plugin-jsx-a11y>eslint": "10"
+overrides:
+  "eslint-plugin-jsx-a11y>eslint:peer": "10"
 ```
+
+If your version of `pnpm` does not support the `:peer` selector, use `peerDependencyRules.allowedVersions` instead.
 
 ## Acknowledgments
 
