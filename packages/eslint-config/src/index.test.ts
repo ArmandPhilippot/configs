@@ -139,6 +139,8 @@ describe("arphi factory", () => {
  * enabling that preset can't resolve the plugin.
  */
 const OPTIONAL_PRESET_PACKAGES = [
+  "@eslint-react/eslint-plugin",
+  "@vitest/eslint-plugin",
   "astro-eslint-parser",
   "eslint-config-prettier",
   "eslint-plugin-astro",
