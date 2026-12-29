@@ -5,7 +5,7 @@ My shareable ESLint configuration.
 ## Install
 
 ```sh
-npm install --save-dev @arphi/eslint-config eslint typescript
+npm install --save-dev @arphi/eslint-config eslint typescript@6
 ```
 
 ## Usage
