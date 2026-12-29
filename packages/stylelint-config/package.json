@@ -35,9 +35,9 @@
     "index.js"
   ],
   "devDependencies": {
-    "stylelint": "^17.16.0"
+    "stylelint": "^18.3.0"
   },
   "peerDependencies": {
-    "stylelint": "^17.8.0"
+    "stylelint": ">=18.3.0"
   }
 }

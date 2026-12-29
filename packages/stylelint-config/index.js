@@ -89,7 +89,6 @@ const config = {
       },
     ],
     "declaration-block-no-shorthand-property-overrides": true,
-    "declaration-block-single-line-max-declarations": 1,
     "declaration-empty-line-before": [
       "always",
       {
@@ -106,7 +105,7 @@ const config = {
       true,
       { ignoreKeywords: [] },
     ],
-    "declaration-property-value-no-unknown": [true, { ignoreProperties: {} }],
+    "declaration-property-value-no-unknown": true,
     "font-family-name-quotes": "always-where-recommended",
     "font-family-no-duplicate-names": [true, { ignoreFontFamilyNames: [] }],
     "font-family-no-missing-generic-family-keyword": [
@@ -244,6 +243,7 @@ const config = {
         ignoreProperties: [],
       },
     ],
+    "value-no-invalid": true,
     "value-no-vendor-prefix": [true, { ignoreValues: [] }],
   },
 };
