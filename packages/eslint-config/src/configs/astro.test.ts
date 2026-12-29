@@ -25,6 +25,18 @@ describe("astro preset", () => {
     );
   });
 
+  it("flags an image without alternative text via jsx-a11y-x/alt-text", async () => {
+    expect.assertions(1);
+
+    const config = await astro();
+    const code = '---\n---\n<img src="a.png" />\n';
+    const { messages } = await lintCode(code, config, "sample.astro");
+
+    expect(messages.map((message) => message.ruleId)).toContain(
+      "jsx-a11y-x/alt-text"
+    );
+  });
+
   it("applies rule overrides", async () => {
     expect.assertions(1);
 

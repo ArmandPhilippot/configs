@@ -65,7 +65,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsdoc": "^65.10.3",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "eslint-plugin-no-only-tests": "^3.4.0",
     "tsdown": "^0.23.13",
     "typescript": "6.0.3",
@@ -75,9 +75,9 @@
     "astro-eslint-parser": "^3.0.0",
     "eslint": "^10.4.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-astro": "^3.1.0",
+    "eslint-plugin-astro": "^3.2.0",
     "eslint-plugin-jsdoc": "^65.4.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "eslint-plugin-no-only-tests": "^3.4.0",
     "typescript": "^5.9.0 || ^6.0.0"
   },
@@ -94,7 +94,7 @@
     "eslint-plugin-jsdoc": {
       "optional": true
     },
-    "eslint-plugin-jsx-a11y": {
+    "eslint-plugin-jsx-a11y-x": {
       "optional": true
     },
     "eslint-plugin-no-only-tests": {

@@ -31,6 +31,18 @@ describe("react preset", () => {
     );
   });
 
+  it("flags an image without alternative text via jsx-a11y-x/alt-text", async () => {
+    expect.assertions(1);
+
+    const config = await react();
+    const code = 'const El = () => <img src="a.png" />;\n';
+    const { messages } = await lintCode(code, config, "sample.jsx");
+
+    expect(messages.map((message) => message.ruleId)).toContain(
+      "jsx-a11y-x/alt-text"
+    );
+  });
+
   it("applies rule overrides", async () => {
     expect.assertions(1);
 

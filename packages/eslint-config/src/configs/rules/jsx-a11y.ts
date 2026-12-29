@@ -1,13 +1,13 @@
 import type { RulesOverrides } from "../../types";
 
 /**
- * Retrieve the deviations from `eslint-plugin-jsx-a11y`'s `recommended` preset.
+ * Retrieve the deviations from `eslint-plugin-jsx-a11y-x`'s `recommended` preset.
  *
  * @returns {RulesOverrides} The customized JSX A11y rules.
  */
 export function getJsxA11yRules(): RulesOverrides {
   return {
-    "jsx-a11y/alt-text": [
+    "jsx-a11y-x/alt-text": [
       "error",
       {
         elements: ["img", "object", "area", 'input[type="image"]'],
@@ -17,19 +17,19 @@ export function getJsxA11yRules(): RulesOverrides {
         'input[type="image"]': ["InputImage"],
       },
     ],
-    "jsx-a11y/anchor-ambiguous-text": [
+    "jsx-a11y-x/anchor-ambiguous-text": [
       "error",
       {
         words: ["click here", "here", "link", "a link", "learn more"],
       },
     ],
-    "jsx-a11y/anchor-has-content": [
+    "jsx-a11y-x/anchor-has-content": [
       "error",
       {
         components: ["Anchor", "Link"],
       },
     ],
-    "jsx-a11y/anchor-is-valid": [
+    "jsx-a11y-x/anchor-is-valid": [
       "error",
       {
         components: ["Anchor", "Link"],
@@ -37,28 +37,28 @@ export function getJsxA11yRules(): RulesOverrides {
         aspects: ["noHref", "invalidHref", "preferButton"],
       },
     ],
-    "jsx-a11y/aria-role": [
+    "jsx-a11y-x/aria-role": [
       "error",
       {
         allowedInvalidRoles: ["text"],
         ignoreNonDOM: true,
       },
     ],
-    "jsx-a11y/autocomplete-valid": [
+    "jsx-a11y-x/autocomplete-valid": [
       "error",
       {
         inputComponents: ["Field", "FormField", "Input", "TextField"],
       },
     ],
     // Doesn't seem to work as expected at least with Astro
-    "jsx-a11y/control-has-associated-label": "off",
-    "jsx-a11y/heading-has-content": [
+    "jsx-a11y-x/control-has-associated-label": "off",
+    "jsx-a11y-x/heading-has-content": [
       "error",
       {
         components: ["Heading", "H1", "H2", "H3", "H4", "H5", "H6"],
       },
     ],
-    "jsx-a11y/img-redundant-alt": [
+    "jsx-a11y-x/img-redundant-alt": [
       "error",
       {
         components: ["Image", "Img", "NextImage"],
@@ -66,9 +66,9 @@ export function getJsxA11yRules(): RulesOverrides {
       },
     ],
     // Doesn't seem to work as expected at least with Astro
-    "jsx-a11y/label-has-associated-control": "off",
-    "jsx-a11y/lang": "error",
-    "jsx-a11y/media-has-caption": [
+    "jsx-a11y-x/label-has-associated-control": "off",
+    "jsx-a11y-x/lang": "error",
+    "jsx-a11y-x/media-has-caption": [
       "error",
       {
         audio: ["Audio"],
@@ -76,7 +76,7 @@ export function getJsxA11yRules(): RulesOverrides {
         track: ["Track"],
       },
     ],
-    "jsx-a11y/mouse-events-have-key-events": [
+    "jsx-a11y-x/mouse-events-have-key-events": [
       "error",
       {
         hoverInHandlers: [
@@ -93,21 +93,21 @@ export function getJsxA11yRules(): RulesOverrides {
         ],
       },
     ],
-    "jsx-a11y/no-aria-hidden-on-focusable": "error",
-    "jsx-a11y/no-autofocus": [
+    "jsx-a11y-x/no-aria-hidden-on-focusable": "error",
+    "jsx-a11y-x/no-autofocus": [
       "error",
       {
         ignoreNonDOM: true,
       },
     ],
-    "jsx-a11y/no-distracting-elements": [
+    "jsx-a11y-x/no-distracting-elements": [
       "error",
       {
         elements: ["marquee", "blink"],
       },
     ],
-    "jsx-a11y/no-interactive-element-to-noninteractive-role": "error",
-    "jsx-a11y/no-noninteractive-element-interactions": [
+    "jsx-a11y-x/no-interactive-element-to-noninteractive-role": "error",
+    "jsx-a11y-x/no-noninteractive-element-interactions": [
       "error",
       {
         handlers: [
@@ -120,7 +120,7 @@ export function getJsxA11yRules(): RulesOverrides {
         ],
       },
     ],
-    "jsx-a11y/no-noninteractive-element-to-interactive-role": [
+    "jsx-a11y-x/no-noninteractive-element-to-interactive-role": [
       "error",
       {
         ul: [
@@ -146,12 +146,12 @@ export function getJsxA11yRules(): RulesOverrides {
         td: ["gridcell"],
       },
     ],
-    "jsx-a11y/no-redundant-roles": [
+    "jsx-a11y-x/no-redundant-roles": [
       "error",
       {
         nav: ["navigation"],
       },
     ],
-    "jsx-a11y/prefer-tag-over-role": "warn",
+    "jsx-a11y-x/prefer-tag-over-role": "warn",
   };
 }

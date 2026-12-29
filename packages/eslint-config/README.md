@@ -47,7 +47,7 @@ export default arphi({ astro: true });
 The Astro preset uses the following plugins, you might need to install them:
 
 ```sh
-npm i -D eslint-plugin-astro astro-eslint-parser eslint-plugin-jsx-a11y
+npm i -D eslint-plugin-astro astro-eslint-parser eslint-plugin-jsx-a11y-x
 ```
 
 When you write TypeScript with Astro, you want to also enable the [Typescript](#typescript) preset.
@@ -65,7 +65,7 @@ export default arphi({ react: true });
 The React preset uses the following plugins, you might need to install them:
 
 ```sh
-npm i -D @eslint-react/eslint-plugin eslint-plugin-jsx-a11y
+npm i -D @eslint-react/eslint-plugin eslint-plugin-jsx-a11y-x
 ```
 
 When you write TypeScript with React, you want to also enable the [Typescript](#typescript) preset.
@@ -160,23 +160,6 @@ export default arphi(
   }
 );
 ```
-
-## Known issues
-
-### `eslint-plugin-jsx-a11y` peer warning on ESLint 10
-
-`eslint-plugin-jsx-a11y`, used by the [Astro](#astro) and [React](#react) presets, still declares `eslint@9` as its highest supported peer version. It should work fine with ESLint 10 in practice, but your package manager may report an unmet peer dependency for it.
-
-This is a harmless, non-blocking warning. If you want to silence it, tell your package manager to trust the mismatch.
-
-The following example shows how to override the declared peer range for `pnpm` in your `pnpm-workspace.yaml`:
-
-```yaml
-overrides:
-  "eslint-plugin-jsx-a11y>eslint:peer": "10"
-```
-
-If your version of `pnpm` does not support the `:peer` selector, use `peerDependencyRules.allowedVersions` instead.
 
 ## Acknowledgments
 
