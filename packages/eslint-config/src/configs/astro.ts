@@ -15,11 +15,11 @@ export async function astro(
   const tseslint = await import("typescript-eslint");
   const jsxA11yRules = getJsxA11yRules();
   /*
-   * `eslint-plugin-astro` re-exports `eslint-plugin-jsx-a11y`'s rules under
+   * `eslint-plugin-astro` re-exports `eslint-plugin-jsx-a11y-x`'s rules under
    * its own `astro` plugin, keyed as `jsx-a11y/<rule>`. Re-registering them
-   * here under the `jsx-a11y` plugin key keeps the familiar `jsx-a11y/<rule>`
-   * IDs (matching `eslint-plugin-jsx-a11y`'s own docs) while still using the
-   * implementations wired for Astro's AST.
+   * here under the `jsx-a11y-x` plugin key gives the same `jsx-a11y-x/<rule>`
+   * IDs as the React preset (matching `eslint-plugin-jsx-a11y-x`'s own docs)
+   * while still using the implementations wired for Astro's AST.
    */
   const astroJsxA11yPlugin = {
     rules: Object.fromEntries(
@@ -32,7 +32,7 @@ export async function astro(
     Object.entries(
       astroPlugin.configs["flat/jsx-a11y-recommended"].at(-1)?.rules ?? {}
     ).map(([key, value]) => [
-      key.replace("astro/jsx-a11y/", "jsx-a11y/"),
+      key.replace("astro/jsx-a11y/", "jsx-a11y-x/"),
       value,
     ])
   );
@@ -52,7 +52,7 @@ export async function astro(
       name: "arphi/astro",
       plugins: {
         astro: astroPlugin,
-        "jsx-a11y": astroJsxA11yPlugin,
+        "jsx-a11y-x": astroJsxA11yPlugin,
       },
       processor: "astro/client-side-ts",
       rules: {

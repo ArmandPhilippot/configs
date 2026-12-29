@@ -13,8 +13,7 @@ const GLOB_TS_EXT = "?([cm])tsx";
 export async function react(
   rulesOverrides: RulesOverrides = {}
 ): Promise<Config[]> {
-  // eslint-disable-next-line e18e/ban-dependencies -- migrating to `eslint-plugin-jsx-a11y-x` would change a peer dependency
-  const jsxA11yPlugin = await import("eslint-plugin-jsx-a11y");
+  const jsxA11yPlugin = await import("eslint-plugin-jsx-a11y-x");
   const reactPlugin = await import("@eslint-react/eslint-plugin");
 
   return [
@@ -31,7 +30,7 @@ export async function react(
       name: "arphi/react",
       plugins: {
         "@eslint-react": reactPlugin.default,
-        "jsx-a11y": jsxA11yPlugin.default,
+        "jsx-a11y-x": jsxA11yPlugin.default,
       },
       rules: {
         ...reactPlugin.default.configs.recommended.rules,
@@ -85,7 +84,7 @@ export async function react(
         "@eslint-react/web-api-no-leaked-interval": "error",
         "@eslint-react/web-api-no-leaked-resize-observer": "error",
         "@eslint-react/web-api-no-leaked-timeout": "error",
-        ...jsxA11yPlugin.default.flatConfigs.recommended.rules,
+        ...jsxA11yPlugin.default.configs.recommended.rules,
         ...getJsxA11yRules(),
       },
     },

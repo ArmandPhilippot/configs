@@ -143,7 +143,7 @@ const OPTIONAL_PRESET_PACKAGES = [
   "eslint-config-prettier",
   "eslint-plugin-astro",
   "eslint-plugin-jsdoc",
-  "eslint-plugin-jsx-a11y",
+  "eslint-plugin-jsx-a11y-x",
   "eslint-plugin-no-only-tests",
 ];
 
