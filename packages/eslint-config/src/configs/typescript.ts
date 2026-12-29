@@ -383,6 +383,8 @@ export async function typescript(
         ],
         "@typescript-eslint/prefer-readonly-parameter-types": ["off"],
         "@typescript-eslint/prefer-reduce-type-parameter": "error",
+        // Duplicates `@typescript-eslint/prefer-regexp-exec` on TypeScript files.
+        "unicorn/prefer-regexp-exec": "off",
         "@typescript-eslint/prefer-regexp-exec": "error",
         "@typescript-eslint/prefer-return-this-type": "error",
         "@typescript-eslint/prefer-string-starts-ends-with": [

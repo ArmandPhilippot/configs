@@ -74,8 +74,12 @@ export async function jsdoc(
             checkGetters: false,
             checkSetters: false,
             contexts: [
-              'ExportNamedDeclaration[declaration.type="TSDeclareFunction"]:not(ExportNamedDeclaration[declaration.type="TSDeclareFunction"] + ExportNamedDeclaration[declaration.type="TSDeclareFunction"])',
-              'ExportNamedDeclaration[declaration.type="FunctionDeclaration"]:not(ExportNamedDeclaration[declaration.type="TSDeclareFunction"] + ExportNamedDeclaration[declaration.type="FunctionDeclaration"])',
+              /*
+               * Select the function inside the export. Selecting the export itself
+               * crashes the rule since `eslint-plugin-jsdoc` v65.6.3.
+               */
+              'ExportNamedDeclaration[declaration.type="TSDeclareFunction"]:not(ExportNamedDeclaration[declaration.type="TSDeclareFunction"] + ExportNamedDeclaration[declaration.type="TSDeclareFunction"]) > TSDeclareFunction',
+              'ExportNamedDeclaration[declaration.type="FunctionDeclaration"]:not(ExportNamedDeclaration[declaration.type="TSDeclareFunction"] + ExportNamedDeclaration[declaration.type="FunctionDeclaration"]) > FunctionDeclaration',
             ],
             enableFixer: true,
             exemptEmptyConstructors: true,

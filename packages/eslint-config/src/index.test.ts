@@ -147,12 +147,6 @@ const OPTIONAL_PRESET_PACKAGES = [
   "eslint-plugin-no-only-tests",
 ];
 
-type PackageJson = {
-  devDependencies?: Record<string, string>;
-  peerDependencies?: Record<string, string>;
-  peerDependenciesMeta?: Record<string, { optional?: boolean }>;
-};
-
 const packageJsonPath = path.join(process.cwd(), "package.json");
 
 describe("optional preset packages", () => {
@@ -161,6 +155,12 @@ describe("optional preset packages", () => {
     async (packageName) => {
       // eslint-disable-next-line @typescript-eslint/no-magic-numbers -- assertion count
       expect.assertions(3);
+
+      type PackageJson = {
+        devDependencies?: Record<string, string>;
+        peerDependencies?: Record<string, string>;
+        peerDependenciesMeta?: Record<string, { optional?: boolean }>;
+      };
 
       const packageJson = JSON.parse(
         await readFile(packageJsonPath, "utf8")

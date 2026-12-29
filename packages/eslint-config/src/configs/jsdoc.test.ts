@@ -26,6 +26,31 @@ describe("jsdoc preset", () => {
     );
   });
 
+  it("flags an undocumented exported function via jsdoc/require-jsdoc", async () => {
+    expect.assertions(1);
+
+    const config = await jsdoc();
+    const code = "export function doSomething() {\n  return 1;\n}\n";
+    const { messages } = await lintCode(code, config, "sample.js");
+
+    expect(messages.map((message) => message.ruleId)).toStrictEqual([
+      "jsdoc/require-jsdoc",
+    ]);
+  });
+
+  it("allows a documented exported function via jsdoc/require-jsdoc", async () => {
+    expect.assertions(1);
+
+    const config = await jsdoc();
+    const code =
+      "/**\n * Do something.\n */\nexport function doSomething() {}\n";
+    const { messages } = await lintCode(code, config, "sample.js");
+
+    expect(messages.map((message) => message.ruleId)).not.toContain(
+      "jsdoc/require-jsdoc"
+    );
+  });
+
   it("applies rule overrides", async () => {
     expect.assertions(1);
 
