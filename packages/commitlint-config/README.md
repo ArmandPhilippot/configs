@@ -5,7 +5,7 @@ My shareable commitlint configuration.
 ## Install
 
 ```sh
-npm install --save-dev @arphi/commitlint-config
+npm install --save-dev @arphi/commitlint-config @commitlint/cli
 ```
 
 ## Usage
