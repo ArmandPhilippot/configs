@@ -60,6 +60,11 @@ export function unicorn(rulesOverrides: RulesOverrides = {}): Config[] {
           },
         ],
         "unicorn/isolated-functions": "error",
+        /*
+         * This will not work nicely when using inline comments to disable a
+         * tool's rules.
+         */
+        "unicorn/no-adjacent-block-comments": "off",
         "unicorn/no-array-concat-in-loop": "error",
         /*
          * Disabled: this rule goes against `@e18e/eslint-plugin`
@@ -76,6 +81,11 @@ export function unicorn(rulesOverrides: RulesOverrides = {}): Config[] {
         "unicorn/no-for-loop": "error",
         "unicorn/no-loop-iterable-mutation": "error",
         "unicorn/no-nested-ternary": "error",
+        /**
+         * I disagree with the reasoning of the rule. Using `null` can be a
+         * valid way to represent the absence of a value.
+         */
+        "unicorn/no-null": "off",
         "unicorn/no-object-methods-with-collections": "error",
         "unicorn/no-return-array-push": "error",
         "unicorn/no-selector-as-dom-name": "error",
