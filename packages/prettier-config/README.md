@@ -5,7 +5,7 @@ My shareable Prettier configuration.
 ## Install
 
 ```sh
-npm install --save-dev @arphi/prettier-config
+npm install --save-dev @arphi/prettier-config prettier
 ```
 
 ## Usage
