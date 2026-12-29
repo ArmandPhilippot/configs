@@ -16,8 +16,10 @@ export function imports(rulesOverrides: RulesOverrides = {}): Config[] {
       },
       rules: {
         ...importPlugin.configs["flat/recommended"].rules,
-        // Only supports one global style; can't mix top-level and inline per case.
-        "import-x/consistent-type-specifier-style": "off",
+        "import-x/consistent-type-specifier-style": [
+          "error",
+          "prefer-top-level-if-only-type-imports",
+        ],
         "import-x/first": "error",
         "import-x/newline-after-import": [
           "error",

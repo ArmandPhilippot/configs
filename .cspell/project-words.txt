@@ -17,5 +17,6 @@ setstate
 symfony
 textnodes
 thenables
+tsdown
 unrs
 unspaced

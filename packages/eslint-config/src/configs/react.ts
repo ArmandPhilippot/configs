@@ -13,6 +13,7 @@ const GLOB_TS_EXT = "?([cm])tsx";
 export async function react(
   rulesOverrides: RulesOverrides = {}
 ): Promise<Config[]> {
+  // eslint-disable-next-line e18e/ban-dependencies -- migrating to `eslint-plugin-jsx-a11y-x` would change a peer dependency
   const jsxA11yPlugin = await import("eslint-plugin-jsx-a11y");
   const reactPlugin = await import("@eslint-react/eslint-plugin");
 

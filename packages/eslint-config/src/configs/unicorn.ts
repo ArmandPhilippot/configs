@@ -60,6 +60,11 @@ export function unicorn(rulesOverrides: RulesOverrides = {}): Config[] {
           },
         ],
         "unicorn/isolated-functions": "error",
+        /*
+         * This will not work nicely when using inline comments to disable a
+         * tool's rules.
+         */
+        "unicorn/no-adjacent-block-comments": "off",
         "unicorn/no-array-concat-in-loop": "error",
         /*
          * Disabled: this rule goes against `@e18e/eslint-plugin`
@@ -75,7 +80,13 @@ export function unicorn(rulesOverrides: RulesOverrides = {}): Config[] {
         "unicorn/no-duplicate-set-values": "error",
         "unicorn/no-for-loop": "error",
         "unicorn/no-loop-iterable-mutation": "error",
+        "unicorn/no-magic-escape-sequences": "error",
         "unicorn/no-nested-ternary": "error",
+        /**
+         * I disagree with the reasoning of the rule. Using `null` can be a
+         * valid way to represent the absence of a value.
+         */
+        "unicorn/no-null": "off",
         "unicorn/no-object-methods-with-collections": "error",
         "unicorn/no-return-array-push": "error",
         "unicorn/no-selector-as-dom-name": "error",
@@ -105,21 +116,27 @@ export function unicorn(rulesOverrides: RulesOverrides = {}): Config[] {
         "unicorn/prefer-hoisting-branch-code": "error",
         "unicorn/prefer-import-meta-properties": "error",
         "unicorn/prefer-location-assign": "error",
+        "unicorn/prefer-map-get": "error",
+        "unicorn/prefer-named-character-references": "error",
         "unicorn/prefer-object-destructuring-defaults": "error",
         "unicorn/prefer-observer-apis": "error",
+        "unicorn/prefer-options-parameter": "error",
         "unicorn/prefer-private-class-fields": "error",
         "unicorn/prefer-promise-try": "error",
         "unicorn/prefer-query-selector": "error",
+        "unicorn/prefer-regexp-exec": "error",
         "unicorn/prefer-set-methods": "error",
         "unicorn/prefer-simple-condition-first": "error",
         "unicorn/prefer-single-object-destructuring": "error",
         "unicorn/prefer-smaller-scope": "error",
         "unicorn/prefer-spread": "error",
+        "unicorn/prefer-string-coercion": "error",
         "unicorn/prefer-switch": [
           "error",
           { emptyDefaultCase: "do-nothing-comment", minimumCases: 3 },
         ],
         "unicorn/relative-url-style": ["error", "always"],
+        "unicorn/require-spread-parentheses": "error",
         "unicorn/switch-case-braces": ["error", "avoid"],
         "unicorn/switch-case-break-position": "error",
         "unicorn/template-indent": [

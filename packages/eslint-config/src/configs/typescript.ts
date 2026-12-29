@@ -260,9 +260,12 @@ export async function typescript(
         "@typescript-eslint/no-unnecessary-template-expression": "error",
         "@typescript-eslint/no-unnecessary-type-arguments": "error",
         "@typescript-eslint/no-unnecessary-type-parameters": "off",
+        "@typescript-eslint/no-unsafe-class-instance-assignment": "error",
+        "@typescript-eslint/no-unsafe-operand": "error",
         // Disallows all narrowing assertions, including safe ones for untyped/external data.
         "@typescript-eslint/no-unsafe-type-assertion": "off",
         "@typescript-eslint/no-unsafe-unary-minus": "error",
+        "@typescript-eslint/no-unused-destructure-type-properties": "error",
         "no-unused-expressions": "off",
         "@typescript-eslint/no-unused-expressions": [
           "error",
@@ -380,6 +383,8 @@ export async function typescript(
         ],
         "@typescript-eslint/prefer-readonly-parameter-types": ["off"],
         "@typescript-eslint/prefer-reduce-type-parameter": "error",
+        // Duplicates `@typescript-eslint/prefer-regexp-exec` on TypeScript files.
+        "unicorn/prefer-regexp-exec": "off",
         "@typescript-eslint/prefer-regexp-exec": "error",
         "@typescript-eslint/prefer-return-this-type": "error",
         "@typescript-eslint/prefer-string-starts-ends-with": [
