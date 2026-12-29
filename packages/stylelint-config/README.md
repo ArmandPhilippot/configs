@@ -5,7 +5,7 @@ My shareable Stylelint configuration.
 ## Install
 
 ```sh
-npm install --save-dev @arphi/stylelint-config
+npm install --save-dev @arphi/stylelint-config stylelint
 ```
 
 ## Usage
