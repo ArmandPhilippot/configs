@@ -5,7 +5,7 @@ My shareable Typescript configuration.
 ## Install
 
 ```sh
-npm install --save-dev @arphi/tsconfig typescript@6
+npm install --save-dev @arphi/tsconfig typescript
 ```
 
 ## Usage
