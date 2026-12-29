@@ -5,7 +5,7 @@ My shareable ESLint configuration.
 ## Install
 
 ```sh
-npm install --save-dev @arphi/eslint-config eslint typescript
+npm install --save-dev @arphi/eslint-config eslint typescript@6
 ```
 
 ## Usage
@@ -32,6 +32,14 @@ To enable ESLint for [TypeScript](https://www.typescriptlang.org/) files, pass t
 import arphi from "@arphi/eslint-config";
 
 export default arphi({ typescript: true });
+```
+
+#### Using TypeScript 7
+
+[`typescript-eslint`](https://typescript-eslint.io/users/dependency-versions/#typescript-7) still needs TypeScript 6. To type-check your project with TypeScript 7, install both versions side by side:
+
+```sh
+npm install --save-dev typescript@6 @typescript/native@npm:typescript@7
 ```
 
 ### Astro
