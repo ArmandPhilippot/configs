@@ -1,5 +1,11 @@
 # @arphi/commitlint-config
 
+## 1.0.12
+
+### Patch Changes
+
+- ac16f89: Bumps `@commitlint/config-conventional` to `21.3.0`.
+
 ## 1.0.11
 
 ### Patch Changes

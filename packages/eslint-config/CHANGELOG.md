@@ -1,5 +1,121 @@
 # @arphi/eslint-config
 
+## 4.0.0
+
+### Major Changes
+
+- b8c529a: Makes the plugins of the React and Tests presets optional.
+  
+  `@eslint-react/eslint-plugin` and `@vitest/eslint-plugin` are no longer installed with this package. This makes the installation lighter for projects that don't use these presets.
+  
+  If you use the React preset, install its plugins:
+  
+  ```sh
+  npm install --save-dev @eslint-react/eslint-plugin eslint-plugin-jsx-a11y-x
+  ```
+  
+  If you use the Tests preset, install its plugins:
+  
+  ```sh
+  npm install --save-dev @vitest/eslint-plugin eslint-plugin-no-only-tests
+  ```
+- bec8849: Replaces `eslint-plugin-jsx-a11y` with [`eslint-plugin-jsx-a11y-x`](https://github.com/eslint-community/eslint-plugin-jsx-a11y-x) in the Astro and React presets.
+  
+  The new plugin is a maintained fork with fewer dependencies and official support for ESLint 10. If you don't use the Astro or React preset, no action is required.
+  
+  If you use one of these presets, replace the plugin in your project:
+  
+  ```sh
+  npm uninstall eslint-plugin-jsx-a11y
+  npm install --save-dev eslint-plugin-jsx-a11y-x
+  ```
+  
+  The Astro preset now also requires `eslint-plugin-astro` v3.2.0 or higher.
+  
+  The rules are now prefixed with `jsx-a11y-x/` instead of `jsx-a11y/`. Update the prefix in your overrides, in your `eslint-disable` comments and in the `settings` of your ESLint configuration:
+  
+  ```diff
+  import arphi from "@arphi/eslint-config";
+  
+  export default arphi({
+    react: true,
+    overrides: {
+      react: {
+  -      "jsx-a11y/no-autofocus": "off",
+  +      "jsx-a11y-x/no-autofocus": "off",
+      },
+    },
+  });
+  ```
+  
+  If you silenced the ESLint 10 peer dependency warning for `eslint-plugin-jsx-a11y` in your package manager configuration, you can remove that workaround.
+- 6f54689: Drops support for TypeScript v5.9.
+  
+  This package now requires TypeScript v6. `@vitest/eslint-plugin`, used by the Tests preset, already requires it.
+  
+  If you are using TypeScript v5.9, upgrade it before updating this package:
+  
+  ```sh
+  npm install --save-dev typescript@6
+  ```
+  
+  TypeScript v7 is not supported on its own yet, because `typescript-eslint` still needs TypeScript v6. If you want to type-check your project with TypeScript v7, install both versions side by side:
+  
+  ```sh
+  npm install --save-dev typescript@6 @typescript/native@npm:typescript@7
+  ```
+
+### Minor Changes
+
+- ac16f89: Enables one new import rule.
+  
+  The following rule is now enabled by default:
+  
+  - [`import-x/consistent-type-specifier-style`](https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/consistent-type-specifier-style.md) with the `prefer-top-level-if-only-type-imports` option
+- ac16f89: Enables three new rules in the TypeScript preset.
+  
+  - [`@typescript-eslint/no-unsafe-class-instance-assignment`](https://typescript-eslint.io/rules/no-unsafe-class-instance-assignment/)
+  - [`@typescript-eslint/no-unused-destructure-type-properties`](https://typescript-eslint.io/rules/no-unused-destructure-type-properties/)
+  - [`@typescript-eslint/no-unsafe-operand`](https://typescript-eslint.io/rules/no-unsafe-operand/)
+- ac16f89: Enables seven new unicorn rules.
+  
+  The following rules are now enabled by default:
+  
+  - [`unicorn/no-magic-escape-sequences`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-magic-escape-sequences.md)
+  - [`unicorn/prefer-map-get`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-map-get.md)
+  - [`unicorn/prefer-named-character-references`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-named-character-references.md)
+  - [`unicorn/prefer-options-parameter`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-options-parameter.md)
+  - [`unicorn/prefer-regexp-exec`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-regexp-exec.md)
+  - [`unicorn/prefer-string-coercion`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-string-coercion.md)
+  - [`unicorn/require-spread-parentheses`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/require-spread-parentheses.md)
+
+### Patch Changes
+
+- ac16f89: Updates the ESLint plugins and parsers to their latest versions.
+  
+  `eslint-plugin-unicorn` no longer enables the following rules in the preset used by this configuration:
+  
+  - [`unicorn/no-async-promise-finally`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-async-promise-finally.md)
+  - [`unicorn/no-top-level-side-effects`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-top-level-side-effects.md)
+  
+  If you want to keep them, enable them in your configuration:
+  
+  ```diff
+  import arphi from "@arphi/eslint-config";
+  
+  export default arphi({
+    overrides: {
+      unicorn: {
+  +      "unicorn/no-async-promise-finally": "error",
+  +      "unicorn/no-top-level-side-effects": "error",
+      },
+    },
+  });
+  ```
+- ac16f89: Fixes a crash in the JSDoc preset with `eslint-plugin-jsdoc` v65.6.3 and later.
+  
+  ESLint stopped with `Cannot read properties of null (reading 'type')` when a file exported a function without a JSDoc comment. The missing comment is now reported by `jsdoc/require-jsdoc` as expected.
+
 ## 3.1.1
 
 ### Patch Changes
