@@ -59,7 +59,7 @@
   "devDependencies": {
     "@eslint-react/eslint-plugin": "^5.30.10",
     "@types/node": "^26.6.12",
-    "@vitest/eslint-plugin": "^1.6.29",
+    "@vitest/eslint-plugin": "^1.6.30",
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
